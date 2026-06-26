@@ -197,14 +197,3 @@ curl -X POST "http://127.0.0.1:8000/api/get_individual_token_count" \
 -H "Content-Type: application/json" \
 -d '{"input_string":"OpenAI builds amazing models"}'
 ```
-
----
-
-## Future Improvements
-
-- Return actual token count instead of token IDs
-- Support multiple tokenizer models
-- Batch tokenization
-- Token cost estimation
-- Encode and decode endpoints
-- Response metadata (model, token count, encoding)
