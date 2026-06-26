@@ -14,3 +14,8 @@ def get_encoding(text:str):
 @app.get("/")
 async def home():
     return ({"health check":"passed"})
+
+@app.post("/api/get_token_count")
+async def get_token_count(request:TokenRequest):
+    tokens, _ = get_encoding(request.input_string)
+    return {"total token count":tokens}
