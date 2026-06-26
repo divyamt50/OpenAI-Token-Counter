@@ -5,3 +5,7 @@ from schema import TokenRequest
 
 app = FastAPI()
 
+def get_encoding(text:str):
+    encoding = tiktoken.encoding_for_model("gpt-4.1-mini")
+    tokens = encoding.encode(text)
+    return tokens, encoding
