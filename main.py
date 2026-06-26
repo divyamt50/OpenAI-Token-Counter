@@ -19,3 +19,15 @@ async def home():
 async def get_token_count(request:TokenRequest):
     tokens, _ = get_encoding(request.input_string)
     return {"total token count":tokens}
+
+@app.post("/api/get_individual_token_count")
+async def get_individual_token_count(request:TokenRequest):
+    tokens, encoding = get_encoding(request.input_string)
+
+    res = []
+
+    for token_id in tokens:
+        word = encoding.decode([token_id])
+        res.append({token_id:word})
+
+    return res
